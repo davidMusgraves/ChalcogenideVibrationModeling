@@ -1,0 +1,901 @@
+<!DOCTYPE html
+  PUBLIC "html" "html">
+<html>
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <title>CP2K_INPUT / FORCE_EVAL / PROPERTIES / TDDFPT / XC / XC_FUNCTIONAL</title>
+      <meta name="language" content="en">
+      <meta name="copyright" content="2000 - 2021 CP2K developers group">
+      <meta name="description" content="The xc functional to use. For Functionals of the LibXC library use the appropriate section.">
+      <meta name="keywords" content="scientific,computing,chemistry,physics,documentation,help,manual,Fortran,parallel,molecular dynamics,MD,density functional theory,DFT,electronic structure,linear scaling,force field,Quickstep,GPW,GAPW,FIST,QM,MM">
+      <link rel="shortcut icon" href="../../../../../favicon.png" type="image/png">
+      <style type="text/css">
+  a {text-decoration: none;}
+  body {background-color: #ffffff;}
+  code.upper {text-transform: uppercase;}
+  li {margin-left: 0em; padding-left: 0em; text-indent: 0em;}
+  p.uctt {font-family: monospace; text-transform: uppercase;}
+  table.default {table-layout: fixed; width: 100%;}
+  td.l {width: 25%;}
+  td.r {width: 75%;}
+  ul.circle {list-style-type: circle;}
+  ul.disc {list-style-type: disc;}
+  ul.index {list-style-type: none; margin-left: 0em; padding-left: 1.8em; text-indent: 0em;}
+  ul.none {list-style-type: none;}
+  ul.noscript {list-style-type: disc;}
+  ul.square {list-style-type: square;}
+  .button {font-family: monospace; font-size: 100%; cursor: pointer;}
+  #html_table
+  {
+   border: 1px solid #000000;
+   border-collapse: collapse;
+   margin-left: 25px;
+   padding: 6px;
+   text-align: left;
+   vertical-align: middle;
+  }
+ </style><noscript>
+         <style>
+   ul.index {list-style-type: disc; margin-left: 0px; padding-left: 1.8em; text-indent: 0px}
+   ul.noscript {display: none}
+  </style></noscript><script language="javascript" type="text/javascript" src="../../../../../toggle_folding.js"></script></head>
+   <body>
+      <table class="default" summary="header">
+         <tr>
+            <td align="left">
+               Back to the <a href="../../../../../index.html">main page</a> of this manual
+               </td>
+            <td align="center">
+               Input reference of CP2K version 9.1</td>
+            <td align="right">
+               <form method="get" action="https://www.google.com/search"><input type="text" name="q" maxlength="255"><input type="submit" value="Search this manual (Google)"><input type="hidden" name="domains" value="https://manual.cp2k.org/trunk/"><input type="radio" style="visibility:hidden" name="sitesearch" value="https://manual.cp2k.org/trunk/" checked></form>
+            </td>
+         </tr>
+      </table>
+      <hr>
+      <h2><a href="../../../../../index.html#CP2K_INPUT/FORCE_EVAL/PROPERTIES/TDDFPT/XC/XC_FUNCTIONAL.html">Section XC_FUNCTIONAL</a></h2>
+      <ul class="none">
+         <li><em>The xc functional to use. For Functionals of the LibXC library use the appropriate section.</em></li>
+      </ul>
+      <ul class="none">
+         <li>
+            Section path:
+            <code class="upper"><a href="../../../../../CP2K_INPUT.html">CP2K_INPUT</a> /
+               <a href="../../../../FORCE_EVAL.html">FORCE_EVAL</a> /
+               <a href="../../../PROPERTIES.html">PROPERTIES</a> /
+               <a href="../../TDDFPT.html">TDDFPT</a> /
+               <a href="../XC.html">XC</a> /
+               <a href="XC_FUNCTIONAL.html">XC_FUNCTIONAL</a></code></li>
+      </ul>
+      <ul class="none">
+         <li>
+            This section cannot be repeated.
+            </li>
+      </ul>
+      <ul class="none">
+         <li>
+            This section cites the following references:
+            
+            [<a href="../../../../../references.html#reference_70">BECKE1988</a>]
+            
+            [<a href="../../../../../references.html#reference_43">Goedecker1996</a>]
+            
+            [<a href="../../../../../references.html#reference_75">Heyd2004</a>]
+            
+            [<a href="../../../../../references.html#reference_74">LEE1988</a>]
+            
+            [<a href="../../../../../references.html#reference_69">ORTIZ1994</a>]
+            
+            [<a href="../../../../../references.html#reference_56">PERDEW1981</a>]
+            
+            [<a href="../../../../../references.html#reference_71">Perdew1996</a>]
+            
+            [<a href="../../../../../references.html#reference_88">Tao2003</a>]
+            
+            [<a href="../../../../../references.html#reference_79">VOSKO1980</a>]
+            
+            [<a href="../../../../../references.html#reference_3">Wellendorff2012</a>]
+            
+            [<a href="../../../../../references.html#reference_72">Zhang1998</a>]
+            </li>
+      </ul>
+      <ul class="none">
+         <li>
+            <h3>Subsections</h3>
+            <ul class="disc">
+               <li><a href="XC_FUNCTIONAL/BECKE88.html">BECKE88</a></li>
+               <li><a href="XC_FUNCTIONAL/BECKE88_LR.html">BECKE88_LR</a></li>
+               <li><a href="XC_FUNCTIONAL/BECKE88_LR_ADIABATIC.html">BECKE88_LR_ADIABATIC</a></li>
+               <li><a href="XC_FUNCTIONAL/BECKE97.html">BECKE97</a></li>
+               <li><a href="XC_FUNCTIONAL/BECKE_ROUSSEL.html">BECKE_ROUSSEL</a></li>
+               <li><a href="XC_FUNCTIONAL/BEEF.html">BEEF</a></li>
+               <li><a href="XC_FUNCTIONAL/CS1.html">CS1</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_C_ACGGA.html">GGA_C_ACGGA</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_C_ACGGAP.html">GGA_C_ACGGAP</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_C_AM05.html">GGA_C_AM05</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_C_APBE.html">GGA_C_APBE</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_C_BMK.html">GGA_C_BMK</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_C_CCDF.html">GGA_C_CCDF</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_C_CHACHIYO.html">GGA_C_CHACHIYO</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_C_CS1.html">GGA_C_CS1</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_C_FT97.html">GGA_C_FT97</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_C_GAM.html">GGA_C_GAM</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_C_GAPC.html">GGA_C_GAPC</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_C_GAPLOC.html">GGA_C_GAPLOC</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_C_HCTH_A.html">GGA_C_HCTH_A</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_C_HYB_TAU_HCTH.html">GGA_C_HYB_TAU_HCTH</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_C_LM.html">GGA_C_LM</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_C_LYP.html">GGA_C_LYP</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_C_LYPR.html">GGA_C_LYPR</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_C_MGGAC.html">GGA_C_MGGAC</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_C_N12.html">GGA_C_N12</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_C_N12_SX.html">GGA_C_N12_SX</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_C_OPTC.html">GGA_C_OPTC</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_C_OP_B88.html">GGA_C_OP_B88</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_C_OP_G96.html">GGA_C_OP_G96</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_C_OP_PBE.html">GGA_C_OP_PBE</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_C_OP_PW91.html">GGA_C_OP_PW91</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_C_OP_XALPHA.html">GGA_C_OP_XALPHA</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_C_P86.html">GGA_C_P86</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_C_P86VWN.html">GGA_C_P86VWN</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_C_P86VWN_FT.html">GGA_C_P86VWN_FT</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_C_P86_FT.html">GGA_C_P86_FT</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_C_PBE.html">GGA_C_PBE</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_C_PBEFE.html">GGA_C_PBEFE</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_C_PBEINT.html">GGA_C_PBEINT</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_C_PBELOC.html">GGA_C_PBELOC</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_C_PBE_JRGX.html">GGA_C_PBE_JRGX</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_C_PBE_MOL.html">GGA_C_PBE_MOL</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_C_PBE_SOL.html">GGA_C_PBE_SOL</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_C_PBE_VWN.html">GGA_C_PBE_VWN</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_C_PW91.html">GGA_C_PW91</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_C_Q2D.html">GGA_C_Q2D</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_C_REGTPSS.html">GGA_C_REGTPSS</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_C_REVTCA.html">GGA_C_REVTCA</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_C_RGE2.html">GGA_C_RGE2</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_C_SCAN_E0.html">GGA_C_SCAN_E0</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_C_SG4.html">GGA_C_SG4</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_C_SOGGA11.html">GGA_C_SOGGA11</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_C_SOGGA11_X.html">GGA_C_SOGGA11_X</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_C_SPBE.html">GGA_C_SPBE</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_C_TAU_HCTH.html">GGA_C_TAU_HCTH</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_C_TCA.html">GGA_C_TCA</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_C_TM_LYP.html">GGA_C_TM_LYP</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_C_TM_PBE.html">GGA_C_TM_PBE</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_C_W94.html">GGA_C_W94</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_C_WI.html">GGA_C_WI</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_C_WI0.html">GGA_C_WI0</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_C_WL.html">GGA_C_WL</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_C_XPBE.html">GGA_C_XPBE</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_C_ZPBEINT.html">GGA_C_ZPBEINT</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_C_ZPBESOL.html">GGA_C_ZPBESOL</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_C_ZVPBEINT.html">GGA_C_ZVPBEINT</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_C_ZVPBELOC.html">GGA_C_ZVPBELOC</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_C_ZVPBESOL.html">GGA_C_ZVPBESOL</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_K_ABSP1.html">GGA_K_ABSP1</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_K_ABSP2.html">GGA_K_ABSP2</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_K_ABSP3.html">GGA_K_ABSP3</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_K_ABSP4.html">GGA_K_ABSP4</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_K_APBE.html">GGA_K_APBE</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_K_APBEINT.html">GGA_K_APBEINT</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_K_BALTIN.html">GGA_K_BALTIN</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_K_DK.html">GGA_K_DK</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_K_ERNZERHOF.html">GGA_K_ERNZERHOF</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_K_EXP4.html">GGA_K_EXP4</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_K_FR_B88.html">GGA_K_FR_B88</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_K_FR_PW86.html">GGA_K_FR_PW86</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_K_GDS08.html">GGA_K_GDS08</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_K_GE2.html">GGA_K_GE2</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_K_GHDS10.html">GGA_K_GHDS10</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_K_GHDS10R.html">GGA_K_GHDS10R</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_K_GOLDEN.html">GGA_K_GOLDEN</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_K_GP85.html">GGA_K_GP85</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_K_GR.html">GGA_K_GR</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_K_LC94.html">GGA_K_LC94</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_K_LGAP.html">GGA_K_LGAP</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_K_LGAP_GE.html">GGA_K_LGAP_GE</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_K_LIEB.html">GGA_K_LIEB</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_K_LKT.html">GGA_K_LKT</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_K_LLP.html">GGA_K_LLP</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_K_LUDENA.html">GGA_K_LUDENA</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_K_MEYER.html">GGA_K_MEYER</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_K_OL1.html">GGA_K_OL1</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_K_OL2.html">GGA_K_OL2</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_K_PBE2.html">GGA_K_PBE2</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_K_PBE3.html">GGA_K_PBE3</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_K_PBE4.html">GGA_K_PBE4</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_K_PEARSON.html">GGA_K_PEARSON</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_K_PERDEW.html">GGA_K_PERDEW</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_K_PG1.html">GGA_K_PG1</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_K_RATIONAL_P.html">GGA_K_RATIONAL_P</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_K_REVAPBE.html">GGA_K_REVAPBE</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_K_REVAPBEINT.html">GGA_K_REVAPBEINT</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_K_TFVW.html">GGA_K_TFVW</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_K_TFVW_OPT.html">GGA_K_TFVW_OPT</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_K_THAKKAR.html">GGA_K_THAKKAR</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_K_TKVLN.html">GGA_K_TKVLN</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_K_TW1.html">GGA_K_TW1</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_K_TW2.html">GGA_K_TW2</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_K_TW3.html">GGA_K_TW3</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_K_TW4.html">GGA_K_TW4</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_K_VJKS.html">GGA_K_VJKS</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_K_VSK.html">GGA_K_VSK</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_K_VT84F.html">GGA_K_VT84F</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_K_VW.html">GGA_K_VW</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_K_YT65.html">GGA_K_YT65</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_XC_B97_D.html">GGA_XC_B97_D</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_XC_B97_GGA1.html">GGA_XC_B97_GGA1</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_XC_BEEFVDW.html">GGA_XC_BEEFVDW</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_XC_EDF1.html">GGA_XC_EDF1</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_XC_HCTH_120.html">GGA_XC_HCTH_120</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_XC_HCTH_147.html">GGA_XC_HCTH_147</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_XC_HCTH_407.html">GGA_XC_HCTH_407</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_XC_HCTH_407P.html">GGA_XC_HCTH_407P</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_XC_HCTH_93.html">GGA_XC_HCTH_93</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_XC_HCTH_P14.html">GGA_XC_HCTH_P14</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_XC_HCTH_P76.html">GGA_XC_HCTH_P76</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_XC_HLE16.html">GGA_XC_HLE16</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_XC_KT1.html">GGA_XC_KT1</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_XC_KT2.html">GGA_XC_KT2</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_XC_KT3.html">GGA_XC_KT3</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_XC_MOHLYP.html">GGA_XC_MOHLYP</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_XC_MOHLYP2.html">GGA_XC_MOHLYP2</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_XC_MPWLYP1W.html">GGA_XC_MPWLYP1W</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_XC_NCAP.html">GGA_XC_NCAP</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_XC_OBLYP_D.html">GGA_XC_OBLYP_D</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_XC_OPBE_D.html">GGA_XC_OPBE_D</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_XC_OPWLYP_D.html">GGA_XC_OPWLYP_D</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_XC_PBE1W.html">GGA_XC_PBE1W</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_XC_PBELYP1W.html">GGA_XC_PBELYP1W</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_XC_TH1.html">GGA_XC_TH1</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_XC_TH2.html">GGA_XC_TH2</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_XC_TH3.html">GGA_XC_TH3</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_XC_TH4.html">GGA_XC_TH4</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_XC_TH_FC.html">GGA_XC_TH_FC</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_XC_TH_FCFO.html">GGA_XC_TH_FCFO</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_XC_TH_FCO.html">GGA_XC_TH_FCO</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_XC_TH_FL.html">GGA_XC_TH_FL</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_XC_VV10.html">GGA_XC_VV10</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_XC_XLYP.html">GGA_XC_XLYP</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_2D_B86.html">GGA_X_2D_B86</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_2D_B86_MGC.html">GGA_X_2D_B86_MGC</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_2D_B88.html">GGA_X_2D_B88</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_2D_PBE.html">GGA_X_2D_PBE</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_AIRY.html">GGA_X_AIRY</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_AK13.html">GGA_X_AK13</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_AM05.html">GGA_X_AM05</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_APBE.html">GGA_X_APBE</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_B86.html">GGA_X_B86</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_B86_MGC.html">GGA_X_B86_MGC</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_B86_R.html">GGA_X_B86_R</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_B88.html">GGA_X_B88</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_B88M.html">GGA_X_B88M</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_B88_6311G.html">GGA_X_B88_6311G</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_BAYESIAN.html">GGA_X_BAYESIAN</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_BCGP.html">GGA_X_BCGP</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_BEEFVDW.html">GGA_X_BEEFVDW</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_BPCCAC.html">GGA_X_BPCCAC</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_C09X.html">GGA_X_C09X</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_CAP.html">GGA_X_CAP</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_CHACHIYO.html">GGA_X_CHACHIYO</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_DK87_R1.html">GGA_X_DK87_R1</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_DK87_R2.html">GGA_X_DK87_R2</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_EB88.html">GGA_X_EB88</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_ECMV92.html">GGA_X_ECMV92</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_EV93.html">GGA_X_EV93</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_FD_LB94.html">GGA_X_FD_LB94</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_FD_REVLB94.html">GGA_X_FD_REVLB94</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_FT97_A.html">GGA_X_FT97_A</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_FT97_B.html">GGA_X_FT97_B</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_G96.html">GGA_X_G96</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_GAM.html">GGA_X_GAM</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_GG99.html">GGA_X_GG99</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_HCTH_A.html">GGA_X_HCTH_A</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_HERMAN.html">GGA_X_HERMAN</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_HJS_B88.html">GGA_X_HJS_B88</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_HJS_B88_V2.html">GGA_X_HJS_B88_V2</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_HJS_B97X.html">GGA_X_HJS_B97X</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_HJS_PBE.html">GGA_X_HJS_PBE</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_HJS_PBE_SOL.html">GGA_X_HJS_PBE_SOL</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_HTBS.html">GGA_X_HTBS</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_ITYH.html">GGA_X_ITYH</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_ITYH_OPTX.html">GGA_X_ITYH_OPTX</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_ITYH_PBE.html">GGA_X_ITYH_PBE</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_KGG99.html">GGA_X_KGG99</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_KT1.html">GGA_X_KT1</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_LAG.html">GGA_X_LAG</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_LAMBDA_CH_N.html">GGA_X_LAMBDA_CH_N</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_LAMBDA_LO_N.html">GGA_X_LAMBDA_LO_N</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_LAMBDA_OC2_N.html">GGA_X_LAMBDA_OC2_N</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_LB.html">GGA_X_LB</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_LBM.html">GGA_X_LBM</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_LG93.html">GGA_X_LG93</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_LSPBE.html">GGA_X_LSPBE</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_LSRPBE.html">GGA_X_LSRPBE</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_LV_RPW86.html">GGA_X_LV_RPW86</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_MB88.html">GGA_X_MB88</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_MPBE.html">GGA_X_MPBE</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_MPW91.html">GGA_X_MPW91</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_N12.html">GGA_X_N12</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_NCAP.html">GGA_X_NCAP</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_OL2.html">GGA_X_OL2</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_OPTB86B_VDW.html">GGA_X_OPTB86B_VDW</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_OPTB88_VDW.html">GGA_X_OPTB88_VDW</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_OPTPBE_VDW.html">GGA_X_OPTPBE_VDW</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_OPTX.html">GGA_X_OPTX</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_PBE.html">GGA_X_PBE</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_PBEA.html">GGA_X_PBEA</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_PBEFE.html">GGA_X_PBEFE</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_PBEINT.html">GGA_X_PBEINT</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_PBEK1_VDW.html">GGA_X_PBEK1_VDW</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_PBEPOW.html">GGA_X_PBEPOW</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_PBETRANS.html">GGA_X_PBETRANS</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_PBE_JSJR.html">GGA_X_PBE_JSJR</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_PBE_MOL.html">GGA_X_PBE_MOL</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_PBE_R.html">GGA_X_PBE_R</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_PBE_SOL.html">GGA_X_PBE_SOL</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_PBE_TCA.html">GGA_X_PBE_TCA</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_PW86.html">GGA_X_PW86</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_PW91.html">GGA_X_PW91</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_PW91_MOD.html">GGA_X_PW91_MOD</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_Q1D.html">GGA_X_Q1D</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_Q2D.html">GGA_X_Q2D</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_REVSSB_D.html">GGA_X_REVSSB_D</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_RGE2.html">GGA_X_RGE2</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_RPBE.html">GGA_X_RPBE</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_RPW86.html">GGA_X_RPW86</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_S12G.html">GGA_X_S12G</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_SFAT.html">GGA_X_SFAT</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_SFAT_PBE.html">GGA_X_SFAT_PBE</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_SG4.html">GGA_X_SG4</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_SOGGA.html">GGA_X_SOGGA</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_SOGGA11.html">GGA_X_SOGGA11</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_SSB.html">GGA_X_SSB</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_SSB_D.html">GGA_X_SSB_D</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_SSB_SW.html">GGA_X_SSB_SW</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_VMT84_GE.html">GGA_X_VMT84_GE</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_VMT84_PBE.html">GGA_X_VMT84_PBE</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_VMT_GE.html">GGA_X_VMT_GE</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_VMT_PBE.html">GGA_X_VMT_PBE</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_WC.html">GGA_X_WC</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_WPBEH.html">GGA_X_WPBEH</a></li>
+               <li><a href="XC_FUNCTIONAL/GGA_X_XPBE.html">GGA_X_XPBE</a></li>
+               <li><a href="XC_FUNCTIONAL/GV09.html">GV09</a></li>
+               <li><a href="XC_FUNCTIONAL/HCTH.html">HCTH</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_APBE0.html">HYB_GGA_XC_APBE0</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_APF.html">HYB_GGA_XC_APF</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_B1LYP.html">HYB_GGA_XC_B1LYP</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_B1PW91.html">HYB_GGA_XC_B1PW91</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_B1WC.html">HYB_GGA_XC_B1WC</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_B3LYP.html">HYB_GGA_XC_B3LYP</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_B3LYP3.html">HYB_GGA_XC_B3LYP3</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_B3LYP5.html">HYB_GGA_XC_B3LYP5</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_B3LYPS.html">HYB_GGA_XC_B3LYPS</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_B3LYP_MCM1.html">HYB_GGA_XC_B3LYP_MCM1</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_B3LYP_MCM2.html">HYB_GGA_XC_B3LYP_MCM2</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_B3P86.html">HYB_GGA_XC_B3P86</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_B3PW91.html">HYB_GGA_XC_B3PW91</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_B5050LYP.html">HYB_GGA_XC_B5050LYP</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_B97.html">HYB_GGA_XC_B97</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_B97_1.html">HYB_GGA_XC_B97_1</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_B97_1P.html">HYB_GGA_XC_B97_1P</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_B97_2.html">HYB_GGA_XC_B97_2</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_B97_3.html">HYB_GGA_XC_B97_3</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_B97_K.html">HYB_GGA_XC_B97_K</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_BHANDH.html">HYB_GGA_XC_BHANDH</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_BHANDHLYP.html">HYB_GGA_XC_BHANDHLYP</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_BLYP35.html">HYB_GGA_XC_BLYP35</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_CAMH_B3LYP.html">HYB_GGA_XC_CAMH_B3LYP</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_CAMY_B3LYP.html">HYB_GGA_XC_CAMY_B3LYP</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_CAMY_BLYP.html">HYB_GGA_XC_CAMY_BLYP</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_CAMY_PBEH.html">HYB_GGA_XC_CAMY_PBEH</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_CAM_B3LYP.html">HYB_GGA_XC_CAM_B3LYP</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_CAM_O3LYP.html">HYB_GGA_XC_CAM_O3LYP</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_CAM_PBEH.html">HYB_GGA_XC_CAM_PBEH</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_CAM_QTP_00.html">HYB_GGA_XC_CAM_QTP_00</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_CAM_QTP_01.html">HYB_GGA_XC_CAM_QTP_01</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_CAM_QTP_02.html">HYB_GGA_XC_CAM_QTP_02</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_CAP0.html">HYB_GGA_XC_CAP0</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_CASE21.html">HYB_GGA_XC_CASE21</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_EDF2.html">HYB_GGA_XC_EDF2</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_HAPBE.html">HYB_GGA_XC_HAPBE</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_HFLYP.html">HYB_GGA_XC_HFLYP</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_HJS_B88.html">HYB_GGA_XC_HJS_B88</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_HJS_B97X.html">HYB_GGA_XC_HJS_B97X</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_HJS_PBE.html">HYB_GGA_XC_HJS_PBE</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_HJS_PBE_SOL.html">HYB_GGA_XC_HJS_PBE_SOL</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_HPBEINT.html">HYB_GGA_XC_HPBEINT</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_HSE03.html">HYB_GGA_XC_HSE03</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_HSE06.html">HYB_GGA_XC_HSE06</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_HSE12.html">HYB_GGA_XC_HSE12</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_HSE12S.html">HYB_GGA_XC_HSE12S</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_HSE_SOL.html">HYB_GGA_XC_HSE_SOL</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_KMLYP.html">HYB_GGA_XC_KMLYP</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_LB07.html">HYB_GGA_XC_LB07</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_LCY_BLYP.html">HYB_GGA_XC_LCY_BLYP</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_LCY_PBE.html">HYB_GGA_XC_LCY_PBE</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_LC_BLYP.html">HYB_GGA_XC_LC_BLYP</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_LC_BLYPR.html">HYB_GGA_XC_LC_BLYPR</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_LC_BLYP_EA.html">HYB_GGA_XC_LC_BLYP_EA</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_LC_BOP.html">HYB_GGA_XC_LC_BOP</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_LC_PBEOP.html">HYB_GGA_XC_LC_PBEOP</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_LC_QTP.html">HYB_GGA_XC_LC_QTP</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_LC_VV10.html">HYB_GGA_XC_LC_VV10</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_LC_WPBE.html">HYB_GGA_XC_LC_WPBE</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_LC_WPBE08_WHS.html">HYB_GGA_XC_LC_WPBE08_WHS</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_LC_WPBEH_WHS.html">HYB_GGA_XC_LC_WPBEH_WHS</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_LC_WPBESOL_WHS.html">HYB_GGA_XC_LC_WPBESOL_WHS</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_LC_WPBE_WHS.html">HYB_GGA_XC_LC_WPBE_WHS</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_LRC_WPBE.html">HYB_GGA_XC_LRC_WPBE</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_LRC_WPBEH.html">HYB_GGA_XC_LRC_WPBEH</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_MB3LYP_RC04.html">HYB_GGA_XC_MB3LYP_RC04</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_MCAM_B3LYP.html">HYB_GGA_XC_MCAM_B3LYP</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_MPW1K.html">HYB_GGA_XC_MPW1K</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_MPW1LYP.html">HYB_GGA_XC_MPW1LYP</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_MPW1PBE.html">HYB_GGA_XC_MPW1PBE</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_MPW1PW.html">HYB_GGA_XC_MPW1PW</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_MPW3LYP.html">HYB_GGA_XC_MPW3LYP</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_MPW3PW.html">HYB_GGA_XC_MPW3PW</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_MPWLYP1M.html">HYB_GGA_XC_MPWLYP1M</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_O3LYP.html">HYB_GGA_XC_O3LYP</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_PBE0_13.html">HYB_GGA_XC_PBE0_13</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_PBE38.html">HYB_GGA_XC_PBE38</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_PBE50.html">HYB_GGA_XC_PBE50</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_PBEB0.html">HYB_GGA_XC_PBEB0</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_PBEH.html">HYB_GGA_XC_PBEH</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_PBE_2X.html">HYB_GGA_XC_PBE_2X</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_PBE_MOL0.html">HYB_GGA_XC_PBE_MOL0</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_PBE_MOLB0.html">HYB_GGA_XC_PBE_MOLB0</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_PBE_SOL0.html">HYB_GGA_XC_PBE_SOL0</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_QTP17.html">HYB_GGA_XC_QTP17</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_RCAM_B3LYP.html">HYB_GGA_XC_RCAM_B3LYP</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_REVB3LYP.html">HYB_GGA_XC_REVB3LYP</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_SB98_1A.html">HYB_GGA_XC_SB98_1A</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_SB98_1B.html">HYB_GGA_XC_SB98_1B</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_SB98_1C.html">HYB_GGA_XC_SB98_1C</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_SB98_2A.html">HYB_GGA_XC_SB98_2A</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_SB98_2B.html">HYB_GGA_XC_SB98_2B</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_SB98_2C.html">HYB_GGA_XC_SB98_2C</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_TUNED_CAM_B3LYP.html">HYB_GGA_XC_TUNED_CAM_B3LYP</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_WB97.html">HYB_GGA_XC_WB97</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_WB97X.html">HYB_GGA_XC_WB97X</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_WB97X_D.html">HYB_GGA_XC_WB97X_D</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_WB97X_D3.html">HYB_GGA_XC_WB97X_D3</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_WB97X_V.html">HYB_GGA_XC_WB97X_V</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_WC04.html">HYB_GGA_XC_WC04</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_WHPBE0.html">HYB_GGA_XC_WHPBE0</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_WP04.html">HYB_GGA_XC_WP04</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_XC_X3LYP.html">HYB_GGA_XC_X3LYP</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_X_CAM_S12G.html">HYB_GGA_X_CAM_S12G</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_X_CAM_S12H.html">HYB_GGA_X_CAM_S12H</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_X_N12_SX.html">HYB_GGA_X_N12_SX</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_X_S12H.html">HYB_GGA_X_S12H</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_GGA_X_SOGGA11_X.html">HYB_GGA_X_SOGGA11_X</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_LDA_XC_BN05.html">HYB_LDA_XC_BN05</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_LDA_XC_CAM_LDA0.html">HYB_LDA_XC_CAM_LDA0</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_LDA_XC_LDA0.html">HYB_LDA_XC_LDA0</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_MGGA_XC_B0KCIS.html">HYB_MGGA_XC_B0KCIS</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_MGGA_XC_B86B95.html">HYB_MGGA_XC_B86B95</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_MGGA_XC_B88B95.html">HYB_MGGA_XC_B88B95</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_MGGA_XC_B94_HYB.html">HYB_MGGA_XC_B94_HYB</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_MGGA_XC_B98.html">HYB_MGGA_XC_B98</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_MGGA_XC_BB1K.html">HYB_MGGA_XC_BB1K</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_MGGA_XC_EDMGGAH.html">HYB_MGGA_XC_EDMGGAH</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_MGGA_XC_LC_TMLYP.html">HYB_MGGA_XC_LC_TMLYP</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_MGGA_XC_MPW1B95.html">HYB_MGGA_XC_MPW1B95</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_MGGA_XC_MPW1KCIS.html">HYB_MGGA_XC_MPW1KCIS</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_MGGA_XC_MPWB1K.html">HYB_MGGA_XC_MPWB1K</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_MGGA_XC_MPWKCIS1K.html">HYB_MGGA_XC_MPWKCIS1K</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_MGGA_XC_PBE1KCIS.html">HYB_MGGA_XC_PBE1KCIS</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_MGGA_XC_PW6B95.html">HYB_MGGA_XC_PW6B95</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_MGGA_XC_PW86B95.html">HYB_MGGA_XC_PW86B95</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_MGGA_XC_PWB6K.html">HYB_MGGA_XC_PWB6K</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_MGGA_XC_REVTPSSH.html">HYB_MGGA_XC_REVTPSSH</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_MGGA_XC_TPSS0.html">HYB_MGGA_XC_TPSS0</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_MGGA_XC_TPSS1KCIS.html">HYB_MGGA_XC_TPSS1KCIS</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_MGGA_XC_TPSSH.html">HYB_MGGA_XC_TPSSH</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_MGGA_XC_WB97M_V.html">HYB_MGGA_XC_WB97M_V</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_MGGA_XC_X1B95.html">HYB_MGGA_XC_X1B95</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_MGGA_XC_XB1K.html">HYB_MGGA_XC_XB1K</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_MGGA_X_BMK.html">HYB_MGGA_X_BMK</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_MGGA_X_DLDF.html">HYB_MGGA_X_DLDF</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_MGGA_X_JS18.html">HYB_MGGA_X_JS18</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_MGGA_X_M05.html">HYB_MGGA_X_M05</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_MGGA_X_M05_2X.html">HYB_MGGA_X_M05_2X</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_MGGA_X_M06.html">HYB_MGGA_X_M06</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_MGGA_X_M06_2X.html">HYB_MGGA_X_M06_2X</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_MGGA_X_M06_HF.html">HYB_MGGA_X_M06_HF</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_MGGA_X_M06_SX.html">HYB_MGGA_X_M06_SX</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_MGGA_X_M08_HX.html">HYB_MGGA_X_M08_HX</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_MGGA_X_M08_SO.html">HYB_MGGA_X_M08_SO</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_MGGA_X_M11.html">HYB_MGGA_X_M11</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_MGGA_X_MN12_SX.html">HYB_MGGA_X_MN12_SX</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_MGGA_X_MN15.html">HYB_MGGA_X_MN15</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_MGGA_X_MS2H.html">HYB_MGGA_X_MS2H</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_MGGA_X_MVSH.html">HYB_MGGA_X_MVSH</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_MGGA_X_PJS18.html">HYB_MGGA_X_PJS18</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_MGGA_X_REVM06.html">HYB_MGGA_X_REVM06</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_MGGA_X_REVM11.html">HYB_MGGA_X_REVM11</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_MGGA_X_REVSCAN0.html">HYB_MGGA_X_REVSCAN0</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_MGGA_X_SCAN0.html">HYB_MGGA_X_SCAN0</a></li>
+               <li><a href="XC_FUNCTIONAL/HYB_MGGA_X_TAU_HCTH.html">HYB_MGGA_X_TAU_HCTH</a></li>
+               <li><a href="XC_FUNCTIONAL/KE_GGA.html">KE_GGA</a></li>
+               <li><a href="XC_FUNCTIONAL/KE_LIBXC.html">KE_LIBXC</a></li>
+               <li><a href="XC_FUNCTIONAL/LDA_C_1D_CSC.html">LDA_C_1D_CSC</a></li>
+               <li><a href="XC_FUNCTIONAL/LDA_C_1D_LOOS.html">LDA_C_1D_LOOS</a></li>
+               <li><a href="XC_FUNCTIONAL/LDA_C_2D_AMGB.html">LDA_C_2D_AMGB</a></li>
+               <li><a href="XC_FUNCTIONAL/LDA_C_2D_PRM.html">LDA_C_2D_PRM</a></li>
+               <li><a href="XC_FUNCTIONAL/LDA_C_BR78.html">LDA_C_BR78</a></li>
+               <li><a href="XC_FUNCTIONAL/LDA_C_CHACHIYO.html">LDA_C_CHACHIYO</a></li>
+               <li><a href="XC_FUNCTIONAL/LDA_C_CHACHIYO_MOD.html">LDA_C_CHACHIYO_MOD</a></li>
+               <li><a href="XC_FUNCTIONAL/LDA_C_GK72.html">LDA_C_GK72</a></li>
+               <li><a href="XC_FUNCTIONAL/LDA_C_GL.html">LDA_C_GL</a></li>
+               <li><a href="XC_FUNCTIONAL/LDA_C_GOMBAS.html">LDA_C_GOMBAS</a></li>
+               <li><a href="XC_FUNCTIONAL/LDA_C_HL.html">LDA_C_HL</a></li>
+               <li><a href="XC_FUNCTIONAL/LDA_C_KARASIEV.html">LDA_C_KARASIEV</a></li>
+               <li><a href="XC_FUNCTIONAL/LDA_C_KARASIEV_MOD.html">LDA_C_KARASIEV_MOD</a></li>
+               <li><a href="XC_FUNCTIONAL/LDA_C_LP96.html">LDA_C_LP96</a></li>
+               <li><a href="XC_FUNCTIONAL/LDA_C_MCWEENY.html">LDA_C_MCWEENY</a></li>
+               <li><a href="XC_FUNCTIONAL/LDA_C_ML1.html">LDA_C_ML1</a></li>
+               <li><a href="XC_FUNCTIONAL/LDA_C_ML2.html">LDA_C_ML2</a></li>
+               <li><a href="XC_FUNCTIONAL/LDA_C_OB_PW.html">LDA_C_OB_PW</a></li>
+               <li><a href="XC_FUNCTIONAL/LDA_C_OB_PZ.html">LDA_C_OB_PZ</a></li>
+               <li><a href="XC_FUNCTIONAL/LDA_C_OW.html">LDA_C_OW</a></li>
+               <li><a href="XC_FUNCTIONAL/LDA_C_OW_LYP.html">LDA_C_OW_LYP</a></li>
+               <li><a href="XC_FUNCTIONAL/LDA_C_PK09.html">LDA_C_PK09</a></li>
+               <li><a href="XC_FUNCTIONAL/LDA_C_PMGB06.html">LDA_C_PMGB06</a></li>
+               <li><a href="XC_FUNCTIONAL/LDA_C_PW.html">LDA_C_PW</a></li>
+               <li><a href="XC_FUNCTIONAL/LDA_C_PW_MOD.html">LDA_C_PW_MOD</a></li>
+               <li><a href="XC_FUNCTIONAL/LDA_C_PW_RPA.html">LDA_C_PW_RPA</a></li>
+               <li><a href="XC_FUNCTIONAL/LDA_C_PZ.html">LDA_C_PZ</a></li>
+               <li><a href="XC_FUNCTIONAL/LDA_C_PZ_MOD.html">LDA_C_PZ_MOD</a></li>
+               <li><a href="XC_FUNCTIONAL/LDA_C_RC04.html">LDA_C_RC04</a></li>
+               <li><a href="XC_FUNCTIONAL/LDA_C_RPA.html">LDA_C_RPA</a></li>
+               <li><a href="XC_FUNCTIONAL/LDA_C_RPW92.html">LDA_C_RPW92</a></li>
+               <li><a href="XC_FUNCTIONAL/LDA_C_UPW92.html">LDA_C_UPW92</a></li>
+               <li><a href="XC_FUNCTIONAL/LDA_C_VBH.html">LDA_C_VBH</a></li>
+               <li><a href="XC_FUNCTIONAL/LDA_C_VWN.html">LDA_C_VWN</a></li>
+               <li><a href="XC_FUNCTIONAL/LDA_C_VWN_1.html">LDA_C_VWN_1</a></li>
+               <li><a href="XC_FUNCTIONAL/LDA_C_VWN_2.html">LDA_C_VWN_2</a></li>
+               <li><a href="XC_FUNCTIONAL/LDA_C_VWN_3.html">LDA_C_VWN_3</a></li>
+               <li><a href="XC_FUNCTIONAL/LDA_C_VWN_4.html">LDA_C_VWN_4</a></li>
+               <li><a href="XC_FUNCTIONAL/LDA_C_VWN_RPA.html">LDA_C_VWN_RPA</a></li>
+               <li><a href="XC_FUNCTIONAL/LDA_C_W20.html">LDA_C_W20</a></li>
+               <li><a href="XC_FUNCTIONAL/LDA_C_WIGNER.html">LDA_C_WIGNER</a></li>
+               <li><a href="XC_FUNCTIONAL/LDA_C_XALPHA.html">LDA_C_XALPHA</a></li>
+               <li><a href="XC_FUNCTIONAL/LDA_HOLE_T_C_LR.html">LDA_HOLE_T_C_LR</a></li>
+               <li><a href="XC_FUNCTIONAL/LDA_K_GDS08_WORKER.html">LDA_K_GDS08_WORKER</a></li>
+               <li><a href="XC_FUNCTIONAL/LDA_K_LP.html">LDA_K_LP</a></li>
+               <li><a href="XC_FUNCTIONAL/LDA_K_LP96.html">LDA_K_LP96</a></li>
+               <li><a href="XC_FUNCTIONAL/LDA_K_TF.html">LDA_K_TF</a></li>
+               <li><a href="XC_FUNCTIONAL/LDA_K_ZLP.html">LDA_K_ZLP</a></li>
+               <li><a href="XC_FUNCTIONAL/LDA_X.html">LDA_X</a></li>
+               <li><a href="XC_FUNCTIONAL/LDA_XC_1D_EHWLRG_1.html">LDA_XC_1D_EHWLRG_1</a></li>
+               <li><a href="XC_FUNCTIONAL/LDA_XC_1D_EHWLRG_2.html">LDA_XC_1D_EHWLRG_2</a></li>
+               <li><a href="XC_FUNCTIONAL/LDA_XC_1D_EHWLRG_3.html">LDA_XC_1D_EHWLRG_3</a></li>
+               <li><a href="XC_FUNCTIONAL/LDA_XC_CORRKSDT.html">LDA_XC_CORRKSDT</a></li>
+               <li><a href="XC_FUNCTIONAL/LDA_XC_GDSMFB.html">LDA_XC_GDSMFB</a></li>
+               <li><a href="XC_FUNCTIONAL/LDA_XC_KSDT.html">LDA_XC_KSDT</a></li>
+               <li><a href="XC_FUNCTIONAL/LDA_XC_LP_A.html">LDA_XC_LP_A</a></li>
+               <li><a href="XC_FUNCTIONAL/LDA_XC_LP_B.html">LDA_XC_LP_B</a></li>
+               <li><a href="XC_FUNCTIONAL/LDA_XC_TETER93.html">LDA_XC_TETER93</a></li>
+               <li><a href="XC_FUNCTIONAL/LDA_XC_TIH.html">LDA_XC_TIH</a></li>
+               <li><a href="XC_FUNCTIONAL/LDA_XC_ZLP.html">LDA_XC_ZLP</a></li>
+               <li><a href="XC_FUNCTIONAL/LDA_X_1D_EXPONENTIAL.html">LDA_X_1D_EXPONENTIAL</a></li>
+               <li><a href="XC_FUNCTIONAL/LDA_X_1D_SOFT.html">LDA_X_1D_SOFT</a></li>
+               <li><a href="XC_FUNCTIONAL/LDA_X_2D.html">LDA_X_2D</a></li>
+               <li><a href="XC_FUNCTIONAL/LDA_X_ERF.html">LDA_X_ERF</a></li>
+               <li><a href="XC_FUNCTIONAL/LDA_X_RAE.html">LDA_X_RAE</a></li>
+               <li><a href="XC_FUNCTIONAL/LDA_X_REL.html">LDA_X_REL</a></li>
+               <li><a href="XC_FUNCTIONAL/LDA_X_SLOC.html">LDA_X_SLOC</a></li>
+               <li><a href="XC_FUNCTIONAL/LDA_X_YUKAWA.html">LDA_X_YUKAWA</a></li>
+               <li><a href="XC_FUNCTIONAL/LIBXC.html">LIBXC</a></li>
+               <li><a href="XC_FUNCTIONAL/LYP.html">LYP</a></li>
+               <li><a href="XC_FUNCTIONAL/LYP_ADIABATIC.html">LYP_ADIABATIC</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_C_B88.html">MGGA_C_B88</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_C_B94.html">MGGA_C_B94</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_C_BC95.html">MGGA_C_BC95</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_C_CS.html">MGGA_C_CS</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_C_DLDF.html">MGGA_C_DLDF</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_C_HLTAPW.html">MGGA_C_HLTAPW</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_C_KCIS.html">MGGA_C_KCIS</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_C_KCISK.html">MGGA_C_KCISK</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_C_M05.html">MGGA_C_M05</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_C_M05_2X.html">MGGA_C_M05_2X</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_C_M06.html">MGGA_C_M06</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_C_M06_2X.html">MGGA_C_M06_2X</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_C_M06_HF.html">MGGA_C_M06_HF</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_C_M06_L.html">MGGA_C_M06_L</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_C_M06_SX.html">MGGA_C_M06_SX</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_C_M08_HX.html">MGGA_C_M08_HX</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_C_M08_SO.html">MGGA_C_M08_SO</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_C_M11.html">MGGA_C_M11</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_C_M11_L.html">MGGA_C_M11_L</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_C_MN12_L.html">MGGA_C_MN12_L</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_C_MN12_SX.html">MGGA_C_MN12_SX</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_C_MN15.html">MGGA_C_MN15</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_C_MN15_L.html">MGGA_C_MN15_L</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_C_PKZB.html">MGGA_C_PKZB</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_C_R2SCAN.html">MGGA_C_R2SCAN</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_C_R2SCAN01.html">MGGA_C_R2SCAN01</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_C_R2SCANL.html">MGGA_C_R2SCANL</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_C_REVM06.html">MGGA_C_REVM06</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_C_REVM06_L.html">MGGA_C_REVM06_L</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_C_REVM11.html">MGGA_C_REVM11</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_C_REVSCAN.html">MGGA_C_REVSCAN</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_C_REVSCAN_VV10.html">MGGA_C_REVSCAN_VV10</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_C_REVTM.html">MGGA_C_REVTM</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_C_REVTPSS.html">MGGA_C_REVTPSS</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_C_RMGGAC.html">MGGA_C_RMGGAC</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_C_RPPSCAN.html">MGGA_C_RPPSCAN</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_C_RREGTM.html">MGGA_C_RREGTM</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_C_RSCAN.html">MGGA_C_RSCAN</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_C_SCAN.html">MGGA_C_SCAN</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_C_SCANL.html">MGGA_C_SCANL</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_C_SCANL_RVV10.html">MGGA_C_SCANL_RVV10</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_C_SCANL_VV10.html">MGGA_C_SCANL_VV10</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_C_SCAN_RVV10.html">MGGA_C_SCAN_RVV10</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_C_SCAN_VV10.html">MGGA_C_SCAN_VV10</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_C_TM.html">MGGA_C_TM</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_C_TPSS.html">MGGA_C_TPSS</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_C_TPSSLOC.html">MGGA_C_TPSSLOC</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_C_VSXC.html">MGGA_C_VSXC</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_K_CSK1.html">MGGA_K_CSK1</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_K_CSK4.html">MGGA_K_CSK4</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_K_CSK_LOC1.html">MGGA_K_CSK_LOC1</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_K_CSK_LOC4.html">MGGA_K_CSK_LOC4</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_K_GEA2.html">MGGA_K_GEA2</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_K_GEA4.html">MGGA_K_GEA4</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_K_L04.html">MGGA_K_L04</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_K_L06.html">MGGA_K_L06</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_K_PC07.html">MGGA_K_PC07</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_K_PC07_OPT.html">MGGA_K_PC07_OPT</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_K_PGSL025.html">MGGA_K_PGSL025</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_K_RDA.html">MGGA_K_RDA</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_XC_B97M_V.html">MGGA_XC_B97M_V</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_XC_CC06.html">MGGA_XC_CC06</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_XC_HLE17.html">MGGA_XC_HLE17</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_XC_LP90.html">MGGA_XC_LP90</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_XC_OTPSS_D.html">MGGA_XC_OTPSS_D</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_XC_TPSSLYP1W.html">MGGA_XC_TPSSLYP1W</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_XC_ZLP.html">MGGA_XC_ZLP</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_X_2D_JS17.html">MGGA_X_2D_JS17</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_X_2D_PRHG07.html">MGGA_X_2D_PRHG07</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_X_2D_PRHG07_PRP10.html">MGGA_X_2D_PRHG07_PRP10</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_X_B00.html">MGGA_X_B00</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_X_BJ06.html">MGGA_X_BJ06</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_X_BLOC.html">MGGA_X_BLOC</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_X_BR89.html">MGGA_X_BR89</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_X_BR89_1.html">MGGA_X_BR89_1</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_X_BR89_EXPLICIT.html">MGGA_X_BR89_EXPLICIT</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_X_BR89_EXPLICIT_1.html">MGGA_X_BR89_EXPLICIT_1</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_X_EDMGGA.html">MGGA_X_EDMGGA</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_X_GDME_0.html">MGGA_X_GDME_0</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_X_GDME_KOS.html">MGGA_X_GDME_KOS</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_X_GDME_NV.html">MGGA_X_GDME_NV</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_X_GDME_VT.html">MGGA_X_GDME_VT</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_X_GVT4.html">MGGA_X_GVT4</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_X_GX.html">MGGA_X_GX</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_X_HLTA.html">MGGA_X_HLTA</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_X_JK.html">MGGA_X_JK</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_X_LTA.html">MGGA_X_LTA</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_X_M06_L.html">MGGA_X_M06_L</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_X_M11_L.html">MGGA_X_M11_L</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_X_MBEEF.html">MGGA_X_MBEEF</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_X_MBEEFVDW.html">MGGA_X_MBEEFVDW</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_X_MBR.html">MGGA_X_MBR</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_X_MBRXC_BG.html">MGGA_X_MBRXC_BG</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_X_MBRXH_BG.html">MGGA_X_MBRXH_BG</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_X_MCML.html">MGGA_X_MCML</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_X_MGGAC.html">MGGA_X_MGGAC</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_X_MK00.html">MGGA_X_MK00</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_X_MK00B.html">MGGA_X_MK00B</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_X_MN12_L.html">MGGA_X_MN12_L</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_X_MN15_L.html">MGGA_X_MN15_L</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_X_MODTPSS.html">MGGA_X_MODTPSS</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_X_MS0.html">MGGA_X_MS0</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_X_MS1.html">MGGA_X_MS1</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_X_MS2.html">MGGA_X_MS2</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_X_MS2B.html">MGGA_X_MS2B</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_X_MS2BS.html">MGGA_X_MS2BS</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_X_MS2_REV.html">MGGA_X_MS2_REV</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_X_MTASK.html">MGGA_X_MTASK</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_X_MVS.html">MGGA_X_MVS</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_X_MVSB.html">MGGA_X_MVSB</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_X_MVSBS.html">MGGA_X_MVSBS</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_X_PBE_GX.html">MGGA_X_PBE_GX</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_X_PKZB.html">MGGA_X_PKZB</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_X_R2SCAN.html">MGGA_X_R2SCAN</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_X_R2SCAN01.html">MGGA_X_R2SCAN01</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_X_R2SCANL.html">MGGA_X_R2SCANL</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_X_R4SCAN.html">MGGA_X_R4SCAN</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_X_REGTM.html">MGGA_X_REGTM</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_X_REGTPSS.html">MGGA_X_REGTPSS</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_X_REVM06_L.html">MGGA_X_REVM06_L</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_X_REVSCAN.html">MGGA_X_REVSCAN</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_X_REVSCANL.html">MGGA_X_REVSCANL</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_X_REVTM.html">MGGA_X_REVTM</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_X_REVTPSS.html">MGGA_X_REVTPSS</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_X_RLDA.html">MGGA_X_RLDA</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_X_RPP09.html">MGGA_X_RPP09</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_X_RPPSCAN.html">MGGA_X_RPPSCAN</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_X_RSCAN.html">MGGA_X_RSCAN</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_X_RTPSS.html">MGGA_X_RTPSS</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_X_SA_TPSS.html">MGGA_X_SA_TPSS</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_X_SCAN.html">MGGA_X_SCAN</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_X_SCANL.html">MGGA_X_SCANL</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_X_TASK.html">MGGA_X_TASK</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_X_TAU_HCTH.html">MGGA_X_TAU_HCTH</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_X_TB09.html">MGGA_X_TB09</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_X_TH.html">MGGA_X_TH</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_X_TLDA.html">MGGA_X_TLDA</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_X_TM.html">MGGA_X_TM</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_X_TPSS.html">MGGA_X_TPSS</a></li>
+               <li><a href="XC_FUNCTIONAL/MGGA_X_VT84.html">MGGA_X_VT84</a></li>
+               <li><a href="XC_FUNCTIONAL/OPTX.html">OPTX</a></li>
+               <li><a href="XC_FUNCTIONAL/P86C.html">P86C</a></li>
+               <li><a href="XC_FUNCTIONAL/PADE.html">PADE</a></li>
+               <li><a href="XC_FUNCTIONAL/PBE.html">PBE</a></li>
+               <li><a href="XC_FUNCTIONAL/PBE_HOLE_T_C_LR.html">PBE_HOLE_T_C_LR</a></li>
+               <li><a href="XC_FUNCTIONAL/PW92.html">PW92</a></li>
+               <li><a href="XC_FUNCTIONAL/PZ81.html">PZ81</a></li>
+               <li><a href="XC_FUNCTIONAL/TF.html">TF</a></li>
+               <li><a href="XC_FUNCTIONAL/TFW.html">TFW</a></li>
+               <li><a href="XC_FUNCTIONAL/TPSS.html">TPSS</a></li>
+               <li><a href="XC_FUNCTIONAL/VWN.html">VWN</a></li>
+               <li><a href="XC_FUNCTIONAL/XALPHA.html">XALPHA</a></li>
+               <li><a href="XC_FUNCTIONAL/XGGA.html">XGGA</a></li>
+               <li><a href="XC_FUNCTIONAL/XWPBE.html">XWPBE</a></li>
+            </ul>
+         </li>
+      </ul>
+      <ul class="none">
+         <li>
+            <h3>Keywords</h3>
+            <ul class="disc">
+               <li><a href="XC_FUNCTIONAL.html#SECTION_PARAMETERS" id="list_SECTION_PARAMETERS">SECTION_PARAMETERS</a></li>
+            </ul>
+         </li>
+      </ul>
+      <ul class="none">
+         <li>
+            <h3>Keyword descriptions</h3>
+            <table class="default" summary="keyword_description">
+               <tr>
+                  <td class="l">
+                     <ul class="disc">
+                        <li><a id="desc_SECTION_PARAMETERS"></a><a href="XC_FUNCTIONAL.html#list_SECTION_PARAMETERS" id="SECTION_PARAMETERS">SECTION_PARAMETERS</a></li>
+                     </ul>
+                  </td>
+                  <td class="r"></td>
+               </tr>
+               <tr>
+                  <td class="l"></td>
+                  <td class="r"><code class="upper">&amp;XC_FUNCTIONAL</code><code>&nbsp;{Keyword}</code></td>
+               </tr>
+               <tr>
+                  <td class="l"></td>
+                  <td class="r"><em>Shortcut for the most common functional combinations.</em></td>
+               </tr>
+               <tr>
+                  <td class="l"></td>
+                  <td class="r">
+                     This keyword cannot be repeated
+                     and it expects
+                     
+                     precisely one keyword.
+                     </td>
+               </tr>
+               <tr>
+                  <td class="l"></td>
+                  <td class="r"></td>
+               </tr>
+               <tr>
+                  <td class="l"></td>
+                  <td class="r">
+                     Default value:
+                     <code class="upper">NO_SHORTCUT</code></td>
+               </tr>
+               <tr>
+                  <td class="l"></td>
+                  <td class="r">
+                     List of valid keywords:
+                     
+                     <ul class="square">
+                        <li>
+                           <dl>
+                              <dt><code class="upper">B3LYP</code></dt>
+                              <dd><em>B3LYP</em></dd>
+                           </dl>
+                        </li>
+                        <li>
+                           <dl>
+                              <dt><code class="upper">BEEFVDW</code></dt>
+                              <dd><em>BEEFVDW</em></dd>
+                           </dl>
+                        </li>
+                        <li>
+                           <dl>
+                              <dt><code class="upper">BLYP</code></dt>
+                              <dd><em>BLYP</em></dd>
+                           </dl>
+                        </li>
+                        <li>
+                           <dl>
+                              <dt><code class="upper">BP</code></dt>
+                              <dd><em>BP</em></dd>
+                           </dl>
+                        </li>
+                        <li>
+                           <dl>
+                              <dt><code class="upper">HCTH120</code></dt>
+                              <dd><em>HCTH120</em></dd>
+                           </dl>
+                        </li>
+                        <li>
+                           <dl>
+                              <dt><code class="upper">LDA</code></dt>
+                              <dd><em>Alias for PADE</em></dd>
+                           </dl>
+                        </li>
+                        <li>
+                           <dl>
+                              <dt><code class="upper">NONE</code></dt>
+                              <dd><em>NONE</em></dd>
+                           </dl>
+                        </li>
+                        <li>
+                           <dl>
+                              <dt><code class="upper">NO_SHORTCUT</code></dt>
+                              <dd><em>NO_SHORTCUT</em></dd>
+                           </dl>
+                        </li>
+                        <li>
+                           <dl>
+                              <dt><code class="upper">OLYP</code></dt>
+                              <dd><em>OLYP</em></dd>
+                           </dl>
+                        </li>
+                        <li>
+                           <dl>
+                              <dt><code class="upper">PADE</code></dt>
+                              <dd><em>PADE</em></dd>
+                           </dl>
+                        </li>
+                        <li>
+                           <dl>
+                              <dt><code class="upper">PBE</code></dt>
+                              <dd><em>PBE (see note in section XC/XC_FUNCTIONAL/PBE)</em></dd>
+                           </dl>
+                        </li>
+                        <li>
+                           <dl>
+                              <dt><code class="upper">PBE0</code></dt>
+                              <dd><em>PBE0 (see note in section XC/XC_FUNCTIONAL/PBE)</em></dd>
+                           </dl>
+                        </li>
+                        <li>
+                           <dl>
+                              <dt><code class="upper">TPSS</code></dt>
+                              <dd><em>TPSS (not available with LSD, use LIBXC version instead)</em></dd>
+                           </dl>
+                        </li>
+                     </ul>
+                  </td>
+               </tr>
+            </table>
+         </li>
+      </ul>
+      <hr>
+      <table class="default" summary="footer">
+         <tr>
+            <td align="left">
+               Back to the <a href="../../../../../index.html">main page</a> of this manual or the <a href="https://www.cp2k.org">CP2K home page</a></td>
+            <td align="right">
+               (Last update:
+               31.12.2021)
+               </td>
+         </tr>
+      </table>
+   </body>
+</html>
